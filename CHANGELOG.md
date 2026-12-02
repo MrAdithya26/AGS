@@ -2,6 +2,13 @@
 
 Every AGS change, newest first. Each entry says: what changed, the version, and the chat it came from (see `11_Chat-Records/`).
 
+## 2 Dec 2026 – AGS Theme 1.0.0 + AGS Site Kit 1.0.0 (website ready to deploy)
+
+- **AGS Theme 1.0.0** (`02_Website-WordPress/ags-theme`, zip in `releases/`): GeneratePress child theme – navy + saffron design kit, self-hosted Inter + Noto Sans Telugu, departure board `[ags_board]`, bilingual header/footer, policy footer menu, floating WhatsApp, styles for all AGS Core screens.
+- **AGS Site Kit 1.0.0** (`02_Website-WordPress/ags-site-kit`): Tools → AGS Site Setup (19 pages, menus, 25 online-service departments, settings in one click); Settings → AGS Site Kit (business details); Google sign-in (OAuth 2.0 + PKCE) + email login/sign-up (`[ags_account]`); legal pages (Privacy – DPDP Act 2023/Rules 2025, Terms, Refund, Disclaimer, Copyright, Cookies, Partner Terms, Grievance); SEO schema (LocalBusiness, services, FAQ), noindex on private pages; security hardening; "Provider" → "Partner"; disclaimer above AGS Core forms.
+- Tested on WordPress 6.8.3 (SQLite): setup, all pages 200, Google start/forged-callback, schema JSON valid, headers, no PHP errors. Two bugs found and fixed during testing (old category children kept; author-scan leak).
+- New guide `01_Plans-Docs/AGS-WEBSITE-INSTALL-GUIDE_v1.0.md`.
+
 ## 2 Dec 2026 – Website on Hostinger plan v1.0
 
 - New `01_Plans-Docs/AGS-WEBSITE-HOSTINGER-PLAN_v1.0.md`: pin-to-pin hPanel setup for `agsservices.in` (WordPress on the Business plan, separate from adyzio.com), AGS Design Kit (navy + saffron, one style for website and all apps), bilingual page content, website ↔ Sheet CRM integration, Claude Code prompts A–E, testing and launch.
