@@ -2,6 +2,11 @@
 
 Every AGS change, newest first. Each entry says: what changed, the version, and the chat it came from (see `11_Chat-Records/`).
 
+## 2 Dec 2026 – Website on Hostinger plan v1.0
+
+- New `01_Plans-Docs/AGS-WEBSITE-HOSTINGER-PLAN_v1.0.md`: pin-to-pin hPanel setup for `agsservices.in` (WordPress on the Business plan, separate from adyzio.com), AGS Design Kit (navy + saffron, one style for website and all apps), bilingual page content, website ↔ Sheet CRM integration, Claude Code prompts A–E, testing and launch.
+- Scope now follows Sheet v4 (online/CSC services); staff/admin app = Sheet CRM at `staff.agsservices.in`. Domain spelling to confirm (agsservices.in vs agservices.in).
+
 ## 24 Nov 2026 – AGS Services Master 4.0.0 released (Sheet edition, Steps 3–5)
 
 - **Money:** every payment gets a receipt number (R-yyMM-0001), every refund an RF number, in a new **Payments** tab (mode, staff). Receipt shows the receipt number.

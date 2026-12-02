@@ -18,6 +18,7 @@ Updated: 11 Nov 2026. Older versions are in `99_Archive/`, in `releases/` (zips)
 | Document | File | Version | Date |
 | --- | --- | --- | --- |
 | Go-Live Plan | `01_Plans-Docs/GO-LIVE-PLAN_v1.1.md` | **1.1** | 4 Nov 2026 |
+| Website on Hostinger plan | `01_Plans-Docs/AGS-WEBSITE-HOSTINGER-PLAN_v1.0.md` | **1.0** | 2 Dec 2026 |
 | AGS Core guide (how it works) | `01_Plans-Docs/AGS-CORE-GUIDE.md` | 1.0 | 27 Oct 2026 |
 | Project status | `01_Plans-Docs/PROJECT-STATUS.md` | 4 Nov 2026 | 4 Nov 2026 |
 | Planner tasks (26) | `01_Plans-Docs/PLANNER-TASKS.md` | export 30 Oct | 4 Nov 2026 |
