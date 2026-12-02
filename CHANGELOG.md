@@ -2,6 +2,10 @@
 
 Every AGS change, newest first. Each entry says: what changed, the version, and the chat it came from (see `11_Chat-Records/`).
 
+## 2 Dec 2026 – AGS Platform master plan v1.0
+
+- New `01_Plans-Docs/AGS-PLATFORM-MASTER-PLAN_v1.0.md`: pro CRM comes off hold as **AGS Platform** (app.agsservices.in) – request numbers AGS-DEPT-DDMMYY-NNNN, advanced tracking + SLA, auto-assignment, billing (UPI QR free; gateway OFF switch), dashboards for customer/partner/employee/manager/accountant/admin/CEO, notifications (free channels first; paid WhatsApp/SMS OFF), service knowledge cards, licence rules, phases P0–P9 with Claude Code prompts.
+
 ## 2 Dec 2026 – One-file website preview
 
 - `02_Website-WordPress/preview/AGS-Website-Preview.html`: all 19 pages of the website (AGS Theme 1.0.0 + Site Kit 1.0.0) in one offline HTML file – open it in any browser, click the menu to move between pages. Sample contact details; forms work only on the live site. Built from the tested WordPress pages by `build_preview.py`.

@@ -20,6 +20,7 @@ Updated: 11 Nov 2026. Older versions are in `99_Archive/`, in `releases/` (zips)
 | Document | File | Version | Date |
 | --- | --- | --- | --- |
 | Go-Live Plan | `01_Plans-Docs/GO-LIVE-PLAN_v1.1.md` | **1.1** | 4 Nov 2026 |
+| AGS Platform master plan | `01_Plans-Docs/AGS-PLATFORM-MASTER-PLAN_v1.0.md` | **1.0** | 2 Dec 2026 |
 | Website install guide | `01_Plans-Docs/AGS-WEBSITE-INSTALL-GUIDE_v1.0.md` | **1.0** | 2 Dec 2026 |
 | Website on Hostinger plan | `01_Plans-Docs/AGS-WEBSITE-HOSTINGER-PLAN_v1.0.md` | **1.0** | 2 Dec 2026 |
 | AGS Core guide (how it works) | `01_Plans-Docs/AGS-CORE-GUIDE.md` | 1.0 | 27 Oct 2026 |
