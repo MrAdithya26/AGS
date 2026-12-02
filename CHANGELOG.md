@@ -2,6 +2,10 @@
 
 Every AGS change, newest first. Each entry says: what changed, the version, and the chat it came from (see `11_Chat-Records/`).
 
+## 2 Dec 2026 – One-file website preview
+
+- `02_Website-WordPress/preview/AGS-Website-Preview.html`: all 19 pages of the website (AGS Theme 1.0.0 + Site Kit 1.0.0) in one offline HTML file – open it in any browser, click the menu to move between pages. Sample contact details; forms work only on the live site. Built from the tested WordPress pages by `build_preview.py`.
+
 ## 2 Dec 2026 – AGS Theme 1.0.0 + AGS Site Kit 1.0.0 (website ready to deploy)
 
 - **AGS Theme 1.0.0** (`02_Website-WordPress/ags-theme`, zip in `releases/`): GeneratePress child theme – navy + saffron design kit, self-hosted Inter + Noto Sans Telugu, departure board `[ags_board]`, bilingual header/footer, policy footer menu, floating WhatsApp, styles for all AGS Core screens.
