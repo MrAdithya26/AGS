@@ -10,7 +10,7 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
         <li>Open your <b>AGS Services Master</b> Google Sheet.</li>
         <li>Click the <b>Customers</b> tab › <b>File › Download › Comma-separated values (.csv)</b>. Do the same for the <b>Bookings</b> tab.</li>
         <li>Import <b>customers first</b>, then bookings. Running an import twice is safe: people and booking numbers already in the CRM are skipped.</li>
-        <li>Delete the CSV files from your computer afterwards: they contain customers' personal details.</li></ol></div>
+        <li>Delete the CSV files from your computer afterwards: they contain customers&apos; personal details.</li></ol></div>
       <div className="grid2">
         <form action={importCustomers} className="card form"><h3>1. Customers</h3><p className="small muted">Name, family, mobile, date of birth, address. Aadhaar / PAN numbers are checked and saved encrypted (last 4 digits shown).</p>
           <input type="file" name="file" accept=".csv,text/csv" required /><div className="row" style={{ justifyContent: 'flex-end', marginTop: 10 }}><button className="btn primary">Import customers</button></div></form>
