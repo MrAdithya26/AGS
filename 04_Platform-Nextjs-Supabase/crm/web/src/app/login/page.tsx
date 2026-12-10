@@ -1,21 +1,33 @@
-'use client';
-import { useActionState } from 'react';
-import { signIn } from './actions';
+import { getT } from '@/lib/i18n/server';
+import { setLanguage } from '@/lib/i18n/actions';
+import LoginForm from './LoginForm';
 
-export default function LoginPage() {
-  const [error, action, pending] = useActionState(signIn, null);
+export const metadata = { title: 'Sign in' };
+
+export default async function LoginPage() {
+  const { lang, t } = await getT();
   return (
-    <div className="loginWrap"><div className="loginCard">
-      <div className="logo" style={{ margin: '0 auto 12px', width: 46, height: 46 }}>AGS</div>
-      <h1 style={{ margin: '4px 0 2px', fontSize: 20 }}>AGS Services Master</h1>
-      <div className="muted small">Staff login · Adithya Group of Services</div>
-      <form action={action}>
-        <label className="f">Email<input className="i" name="email" type="email" autoComplete="username" required /></label>
-        <label className="f">Password<input className="i" name="password" type="password" autoComplete="current-password" required /></label>
-        {error && <div className="err">{error}</div>}
-        <button className="btn primary" disabled={pending} style={{ justifyContent: 'center' }}>{pending ? 'Signing in…' : 'Sign in'}</button>
-      </form>
-      <div className="note">Staff accounts are created by the owner. AGS is an independent private service, not a government service.</div>
-    </div></div>
+    <main className="grid min-h-dvh place-items-center bg-bg px-4 py-10">
+      <div className="w-full max-w-[380px]">
+        <div className="mb-6 flex items-center gap-3">
+          <span className="grid size-10 place-items-center rounded-lg bg-navy text-xs font-bold tracking-wide text-white">AGS</span>
+          <div className="leading-tight">
+            <div className="text-md font-semibold text-ink">{t('app.name')}</div>
+            <div className="text-sm text-muted">{t('app.org')}</div>
+          </div>
+          <form action={setLanguage} className="ml-auto">
+            <input type="hidden" name="lang" value={lang === 'te' ? 'en' : 'te'} />
+            <button className="btn sm" lang={lang === 'te' ? 'en' : 'te'}>{t('lang.switch')}</button>
+          </form>
+        </div>
+        <div className="rounded-lg border border-line bg-surface p-6 shadow-xs">
+          <h1 className="m-0 text-lg font-semibold">{t('login.title')}</h1>
+          <p className="mt-1 mb-5 text-sm text-muted">{t('login.subtitle')}</p>
+          <LoginForm labels={{ email: t('login.email'), password: t('login.password'), submit: t('login.submit'), busy: t('login.busy') }} />
+        </div>
+        <p className="mt-4 text-xs text-muted">{t('login.note')}</p>
+        <p className="mt-1 text-xs text-muted">{t('app.disclaimer')}</p>
+      </div>
+    </main>
   );
 }
