@@ -2,6 +2,10 @@
 
 Every AGS change, newest first. Each entry says: what changed, the version, and the chat it came from (see `11_Chat-Records/`).
 
+## 10 Dec 2026 – AGS Platform repository audit v1.0
+
+- New `01_Plans-Docs/AGS-PLATFORM-AUDIT_v1.0.md`: read-only audit of the pro CRM 0.6.1 before it becomes AGS Platform. Covers architecture and versions, 36 features classified (working / partial / missing / security review / redesign), 12 security findings (main ones: money columns on jobs and payments editable by staff, every sign-up becomes a staff row, refunds not limited, bulk full-ID export), 8 bugs (IST dates, jobs list cut at 300), database review, Hostinger Node.js fit (compatible after small changes), enterprise UI/UX review (navigation, type, AGS colours, tables, dashboards, Telugu typography), technical debt, recommended order (safety pass first) and the first five actions. No code changed. Chat: `11_Chat-Records/2026-12-10_platform-repository-audit.md`.
+
 ## 2 Dec 2026 – AGS Platform master plan v1.0
 
 - New `01_Plans-Docs/AGS-PLATFORM-MASTER-PLAN_v1.0.md`: pro CRM comes off hold as **AGS Platform** (app.agsservices.in) – request numbers AGS-DEPT-DDMMYY-NNNN, advanced tracking + SLA, auto-assignment, billing (UPI QR free; gateway OFF switch), dashboards for customer/partner/employee/manager/accountant/admin/CEO, notifications (free channels first; paid WhatsApp/SMS OFF), service knowledge cards, licence rules, phases P0–P9 with Claude Code prompts.
