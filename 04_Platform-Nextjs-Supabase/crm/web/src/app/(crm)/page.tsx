@@ -43,7 +43,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <div className="row wrap small" style={{ marginBottom: 10 }}>{kinds.map(k => <span key={k}><i className="sw" style={{ background: COLORS[k] }} />{NAMES[k] || k}</span>)}</div>
           {months.length ? <div className="bars">{months.map(mo => <div key={mo} className="barcol" title={`${mo}: ${inr(mTotal(mo))}`}>
             <div className="stack" style={{ height: `${Math.round(mTotal(mo) * 100 / max)}%` }}>{kinds.map(k => { const v = Math.max(0, (D.monthly || []).find((m: any) => m.month === mo && m.kind === k)?.amount || 0); return v ? <div key={k} style={{ background: COLORS[k], flexGrow: v }} title={`${NAMES[k]}: ${inr(v)}`} /> : null; })}</div>
-            <div className="small muted">{new Date(mo + '-01').toLocaleDateString('en-IN', { month: 'short' })}</div><div className="small">{inr(mTotal(mo))}</div></div>)}</div>
+            <div className="small muted">{new Date(mo + '-01').toLocaleDateString('en-IN', { month: 'short', timeZone: 'Asia/Kolkata' })}</div><div className="small">{inr(mTotal(mo))}</div></div>)}</div>
             : <p className="muted small">No payments yet.</p>}
         </div>
         <div className="card"><h3>Work queue</h3>

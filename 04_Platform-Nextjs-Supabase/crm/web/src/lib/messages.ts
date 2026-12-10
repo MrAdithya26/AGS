@@ -1,6 +1,7 @@
 // Fills a message template ({placeholders} from Sheet edition 3.0) with a job, its customer and the shop details.
+import { dmy } from './format';
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = Record<string, any>;
-const dmy = (v?: string | null) => { if (!v) return '-'; const d = new Date(v); return `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`; };
 const amt = (p?: number | null) => ((p || 0) / 100).toLocaleString('en-IN');
 
 export function fillTemplate(body: string, job: Any, customer: Any | null, shop: Any, serviceName = '') {

@@ -1,9 +1,23 @@
 export const inr = (paise: number | null | undefined) => '₹' + ((paise || 0) / 100).toLocaleString('en-IN');
 export const digits = (v: unknown) => String(v ?? '').replace(/\D/g, '');
-export const fmtDate = (v: string | null | undefined) => v ? new Date(v).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
-export const ageOf = (dob: string | null | undefined) => {
-  if (!dob) return null; const d = new Date(dob), n = new Date();
-  let a = n.getFullYear() - d.getFullYear(); if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--; return a;
+
+// ---- Dates: AGS works in India time whatever the server's time zone is (Hostinger and Netlify servers run on UTC).
+export const TZ = 'Asia/Kolkata';
+/** A date-only value ('2026-12-10') is a calendar day; anything with a time is shown in India time. */
+const parse = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + 'T12:00:00+05:30') : new Date(v);
+const parts = (d: Date) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+  .formatToParts(d).filter(p => p.type !== 'literal').map(p => [p.type, p.value])) as Record<'year' | 'month' | 'day' | 'hour' | 'minute', string>;
+/** 10 Dec 2026 */
+export const fmtDate = (v: string | null | undefined) => v ? parse(v).toLocaleDateString('en-IN', { timeZone: TZ, day: '2-digit', month: 'short', year: 'numeric' }) : '';
+/** 10 Dec, 02:35 pm */
+export const fmtDateTime = (v: string | null | undefined) => v ? parse(v).toLocaleString('en-IN', { timeZone: TZ, day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+/** 10-12-2026 (used in customer messages) */
+export const dmy = (v: string | null | undefined) => { if (!v) return '-'; const p = parts(parse(v)); return `${p.day}-${p.month}-${p.year}`; };
+/** The India calendar day of a moment as YYYY-MM-DD. */
+export const istDay = (d: Date = new Date()) => { const p = parts(d); return `${p.year}-${p.month}-${p.day}`; };
+export const ageOf = (dob: string | null | undefined, today = istDay()) => {
+  if (!dob) return null; const [y, m, d] = dob.slice(0, 10).split('-').map(Number); const [ty, tm, td] = today.split('-').map(Number);
+  return ty - y - (tm < m || (tm === m && td < d) ? 1 : 0);
 };
 export const validMobile = (m: string) => /^[6-9]\d{9}$/.test(m);
 
@@ -32,4 +46,4 @@ export function inWords(rupees: number): string {
   return out.join(' ');
 }
 /** Today's date in India as YYYY-MM-DD. */
-export const todayIST = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+export const todayIST = () => istDay();

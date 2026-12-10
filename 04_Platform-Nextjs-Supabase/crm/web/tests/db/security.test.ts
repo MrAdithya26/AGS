@@ -128,6 +128,15 @@ describe('money and access rules', () => {
       await refused(db, p.viewer, `insert into crm.customers (name) values ('x')`);
     });
 
+    it('the dashboard adds up real payments for staff', async () => {
+      const { jobId } = await job(db, p.counter2, 'PAN', 10000, 5000);
+      await pay(db, p.counter2, jobId, 15000);
+      const d = await as(db, p.manager, async q => (await q<{ dashboard: { received: number; monthly: { amount: number }[] } }>(
+        `select crm.dashboard(current_date - 1, current_date + 1)`)).rows[0].dashboard);
+      expect(d.received).toBeGreaterThanOrEqual(15000);
+      expect(d.monthly.reduce((a, m) => a + m.amount, 0)).toBeGreaterThan(0);
+    });
+
     it('nobody signed out can read anything', async () => {
       await refused(db, null, `select * from crm.customers`);
     });

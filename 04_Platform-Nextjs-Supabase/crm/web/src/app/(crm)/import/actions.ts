@@ -6,7 +6,9 @@ import { digits, validAadhaar, validMobile } from '@/lib/format';
 
 const go = (msg: string, ok = false): never => redirect(`/import?${ok ? 'done' : 'error'}=${encodeURIComponent(msg)}`);
 const rp = (v?: string) => Math.round((Number(String(v ?? '').replace(/[₹,\s]/g, '')) || 0) * 100);
-const MAX = 2000;
+const MAX = 5000;
+// Hostinger stops a request after 120 s. Stop at 80 s; rows already saved are skipped next time, so running the same file again continues.
+const BUDGET_MS = 80_000;
 
 async function readFile(f: FormData) {
   const ctx = await currentStaff();
@@ -23,8 +25,9 @@ export async function importCustomers(f: FormData) {
   const { sb, staff, rows } = await readFile(f);
   const { data: fams } = await sb.from('families').select('id, name'); const famMap = new Map((fams ?? []).map(x => [x.name.toLowerCase(), x.id]));
   const { data: existing } = await sb.from('customers').select('name, mobile'); const seen = new Set((existing ?? []).map(c => `${c.name.toLowerCase()}|${c.mobile ?? ''}`));
-  let added = 0, skipped = 0, ids = 0, badIds = 0;
+  let added = 0, skipped = 0, ids = 0, badIds = 0; const t0 = Date.now(); let stopped = false;
   for (const r of rows) {
+    if (Date.now() - t0 > BUDGET_MS) { stopped = true; break; }
     const name = r['Devotee Name (as on ID)'] || r['Name'] || r['Customer Name']; if (!name) { skipped++; continue; }
     const mobile = digits(r['Mobile']).slice(-10); const m = validMobile(mobile) ? mobile : null;
     if (seen.has(`${name.toLowerCase()}|${m ?? ''}`)) { skipped++; continue; }
@@ -38,7 +41,7 @@ export async function importCustomers(f: FormData) {
     const type = ID_MAP[(r['Photo ID Type'] || '').toLowerCase()]; const num = (r['Photo ID Number'] || '').replace(/[\s-]/g, '').toUpperCase();
     if (type && num) { if (type === 'aadhaar' && !validAadhaar(num)) { badIds++; continue; } const { error: e } = await sb.rpc('add_customer_id', { p_customer: c.id, p_type: type, p_number: num }); e ? badIds++ : ids++; }
   }
-  go(`Customers: ${added} added, ${skipped} skipped (already saved or no name). ID numbers saved encrypted: ${ids}${badIds ? `, ${badIds} not valid (not saved)` : ''}.`, true);
+  go(`Customers: ${added} added, ${skipped} skipped (already saved or no name). ID numbers saved encrypted: ${ids}${badIds ? `, ${badIds} not valid (not saved)` : ''}.${stopped ? ' Not finished yet: import the same file again to continue.' : ''}`, true);
 }
 
 const STEP: Record<string, Record<string, string>> = {
@@ -53,8 +56,9 @@ export async function importBookings(f: FormData) {
   const { sb, staff, rows } = await readFile(f);
   const [{ data: depts }, { data: svcs }, { data: have }] = await Promise.all([sb.from('departments').select('id, name, kind'), sb.from('services').select('id, department_id, name'), sb.from('jobs').select('number')]);
   const nums = new Set((have ?? []).map(x => x.number)); const custByMobile = new Map<string, string>();
-  let added = 0, skipped = 0, pays = 0;
+  let added = 0, skipped = 0, pays = 0; const t0 = Date.now(); let stopped = false;
   for (const r of rows) {
+    if (Date.now() - t0 > BUDGET_MS) { stopped = true; break; }
     const number = r['Booking ID']; if (!number || nums.has(number)) { skipped++; continue; }
     const dept = (depts ?? []).find(d => d.name.toLowerCase() === (r['Department'] || 'TTD').toLowerCase()) || (depts ?? []).find(d => d.name === 'TTD'); if (!dept) { skipped++; continue; }
     const svc = (svcs ?? []).find(s => s.department_id === dept.id && s.name.toLowerCase() === (r['Service'] || '').toLowerCase());
@@ -80,5 +84,5 @@ export async function importBookings(f: FormData) {
     if (rp(r['Amount Received (₹)']) > 0) { const { error: e } = await sb.from('payments').insert({ job_id: job.id, customer_id: customerId, kind: 'receipt', amount: rp(r['Amount Received (₹)']), mode: r['Payment Mode'] || 'Cash', ref: 'Imported', ...(at ? { at } : {}) }); if (!e) pays++; }
     if (r['Refund Status'] === 'Refunded' && rp(r['Refund Amount (₹)']) > 0) { const { error: e } = await sb.from('payments').insert({ job_id: job.id, customer_id: customerId, kind: 'refund', amount: rp(r['Refund Amount (₹)']), mode: r['Refund Mode'] || 'Cash', ref: 'Imported', at: (toIsoDate(r['Refund Date']) || created || '') ? (toIsoDate(r['Refund Date']) || created) + 'T12:00:00+05:30' : undefined }); if (!e) pays++; }
   }
-  go(`Bookings: ${added} added, ${skipped} skipped (already in the CRM, no booking number, or unknown department). Payments recorded: ${pays}.`, true);
+  go(`Bookings: ${added} added, ${skipped} skipped (already in the CRM, no booking number, or unknown department). Payments recorded: ${pays}.${stopped ? ' Not finished yet: import the same file again to continue.' : ''}`, true);
 }

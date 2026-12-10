@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { currentStaff } from '@/lib/supabase/server';
-import { fmtDate, inr } from '@/lib/format';
+import { fmtDate, fmtDateTime, inr } from '@/lib/format';
 import { fillTemplate, waLink } from '@/lib/messages';
 import { FieldInput } from '../new/NewJobForm';
 import { moveStep, saveJobDetails, addPayment, logMessage } from '../actions';
@@ -9,7 +9,7 @@ import SubmitButton from '@/components/SubmitButton';
 
 const OUT: Record<string, string> = { open: 'info', success: 'ok', failed: 'off', cancelled: '' };
 const rs = (p: number | null) => ((p || 0) / 100).toString();
-const when = (v: string) => new Date(v).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+const when = (v: string) => fmtDateTime(v);
 
 export default async function Job({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string; saved?: string; lang?: string; ch?: string }> }) {
   const [{ id }, sp] = await Promise.all([params, searchParams]);
