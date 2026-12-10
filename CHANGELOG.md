@@ -2,6 +2,15 @@
 
 Every AGS change, newest first. Each entry says: what changed, the version, and the chat it came from (see `11_Chat-Records/`).
 
+## 10 Dec 2026 – AGS Business OS 0.7.0, phase P1 (branch `platform/p1`, not deployed)
+
+- **Safety (migration 0011, tested, not applied to Supabase yet):** paid/refunded amounts change only through payments; payments can't be edited or deleted; refunds limited to money held; double-submit key; staff can't backdate; service charge/discount locked after payment except owner/manager (govt fee stays editable and logged); cash figures own-only for counter staff.
+- **New numbers:** requests `AGS-<DEPT>-<DDMMYY>-<NNNN>` per department per India day (old numbers kept); receipts `AGS-RCP-2627-00001`, refunds `AGS-RFD-…`. 7 new inactive departments (Temples, Hotel, Scholarships, Education, EPFO, Land, Vehicle).
+- **Fixes:** India time for all dates and the dashboard chart; requests list paged in the database; Sheet import safe for Hostinger's 120 s limit; `/api/health`.
+- **Design system:** AGS colours and type as tokens (Tailwind CSS v4), components, Lucide icons, toasts, role-based sidebar + mobile menu, page guard per role, global search (Ctrl+K), Telugu/English switch, self-hosted Inter + Noto Sans Telugu, new login screen, installable app manifest.
+- **Quality:** pnpm, ESLint, 44 automatic tests (database + unit), GitHub checks on every push.
+- **Docs:** `04_Platform-Nextjs-Supabase/crm/docs/` (10 files incl. OWNER_ACTIONS). Chat: `11_Chat-Records/2026-12-10_business-os-p1.md`.
+
 ## 10 Dec 2026 – AGS Platform repository audit v1.0
 
 - New `01_Plans-Docs/AGS-PLATFORM-AUDIT_v1.0.md`: read-only audit of the pro CRM 0.6.1 before it becomes AGS Platform. Covers architecture and versions, 36 features classified (working / partial / missing / security review / redesign), 12 security findings (main ones: money columns on jobs and payments editable by staff, every sign-up becomes a staff row, refunds not limited, bulk full-ID export), 8 bugs (IST dates, jobs list cut at 300), database review, Hostinger Node.js fit (compatible after small changes), enterprise UI/UX review (navigation, type, AGS colours, tables, dashboards, Telugu typography), technical debt, recommended order (safety pass first) and the first five actions. No code changed. Chat: `11_Chat-Records/2026-12-10_platform-repository-audit.md`.
