@@ -4,7 +4,7 @@ import { currentStaff } from '@/lib/supabase/server';
 import { fmtDate, fmtDateTime, inr } from '@/lib/format';
 import { fillTemplate, waLink } from '@/lib/messages';
 import { FieldInput } from '../new/NewJobForm';
-import { moveStep, saveJobDetails, addPayment, logMessage } from '../actions';
+import { moveStep, saveJobDetails, addPayment, logMessage, addNote } from '../actions';
 import SubmitButton from '@/components/SubmitButton';
 
 const OUT: Record<string, string> = { open: 'info', success: 'ok', failed: 'off', cancelled: '' };
@@ -18,12 +18,15 @@ export default async function Job({ params, searchParams }: { params: Promise<{ 
   if (!j) notFound();
   const [{ data: steps }, { data: events }, { data: pays }, { data: msgs }, { data: team }, { data: shopRow }] = await Promise.all([
     sb.from('workflow_steps').select('key, label, label_te, outcome, template_key, sort').eq('department_id', j.department_id).order('sort'),
-    sb.from('job_events').select('id, kind, from_step, to_step, data, actor, at').eq('job_id', id).order('at', { ascending: false }),
+    sb.from('job_events').select('id, kind, from_step, to_step, data, note, public, actor, at').eq('job_id', id).order('at', { ascending: false }),
     sb.from('payments').select('id, kind, amount, mode, ref, at, receipt_no').eq('job_id', id).order('at'),
     sb.from('messages').select('id, channel, template_key, at, handled_by').eq('job_id', id).order('at', { ascending: false }),
     sb.from('staff').select('id, name').order('name'),
     sb.from('settings').select('value').eq('key', 'shop').maybeSingle(),
   ]);
+  const { data: upl } = await sb.from('customer_files').select('id, kind, storage_path, created_at, delete_after').eq('job_id', id).eq('source', 'portal').order('created_at', { ascending: false });
+  const signed = (upl ?? []).length ? (await sb.storage.from('crm-files').createSignedUrls((upl ?? []).map(u => u.storage_path), 300)).data ?? [] : [];
+  const fileLink = (p: string) => signed.find(x => x.path === p)?.signedUrl ?? undefined;
   const cur = (steps ?? []).find(s => s.key === j.step_key);
   const label = (k: string | null) => (steps ?? []).find(s => s.key === k)?.label || k || '';
   const who = (u: string | null) => (team ?? []).find(t => t.id === u)?.name || '—';
@@ -109,7 +112,15 @@ export default async function Job({ params, searchParams }: { params: Promise<{ 
           
         </div>
         <div className="card"><h3>Timeline</h3>
-          <div className="timeline">{[...(events ?? []).map(e => ({ at: e.at, t: e.kind === 'created' ? `Created at “${label(e.to_step)}”` : e.kind === 'step' ? `${label(e.from_step)} → ${label(e.to_step)}` : e.kind === 'assigned' ? `Assigned to ${who((e.data as any)?.to)}` : e.kind === 'payment' ? `${(e.data as any)?.kind === 'refund' ? 'Refund' : 'Payment'} ${inr((e.data as any)?.amount)} (${(e.data as any)?.mode})` : e.kind, by: e.actor })),
+          {can && <form action={addNote} style={{ marginBottom: 12 }}><input type="hidden" name="id" value={id} />
+            <textarea className="i" name="note" rows={2} maxLength={1000} placeholder="Add a note" />
+            <div className="row wrap" style={{ marginTop: 6, justifyContent: 'space-between' }}>
+              <label className="small"><input type="checkbox" name="public" /> Customer can see this in My AGS</label>
+              <SubmitButton className="btn sm" busy="Adding…">Add note</SubmitButton></div></form>}
+          {(upl ?? []).length > 0 && <div style={{ marginBottom: 12 }}><b className="small">Uploaded by the customer</b>
+            <table className="t"><tbody>{(upl ?? []).map(u => <tr key={u.id}><td>{u.kind}</td><td className="small muted">{when(u.created_at)}{u.delete_after ? ` · deleted after ${fmtDate(u.delete_after)}` : ''}</td>
+              <td className="right">{fileLink(u.storage_path) ? <a className="btn sm" href={fileLink(u.storage_path)} target="_blank" rel="noreferrer">Open</a> : '—'}</td></tr>)}</tbody></table></div>}
+          <div className="timeline">{[...(events ?? []).map(e => ({ at: e.at, t: e.kind === 'created' ? `Created at “${label(e.to_step)}”` : e.kind === 'step' ? `${label(e.from_step)} → ${label(e.to_step)}` : e.kind === 'assigned' ? `Assigned to ${who((e.data as any)?.to)}` : e.kind === 'payment' ? `${(e.data as any)?.kind === 'refund' ? 'Refund' : 'Payment'} ${inr((e.data as any)?.amount)} (${(e.data as any)?.mode})` : e.kind === 'note' ? `${(e.data as any)?.from === 'customer' ? 'Customer wrote' : e.public ? 'Note for customer' : 'Internal note'}: ${e.note}` : e.kind, by: e.actor })),
             ...(msgs ?? []).map(m => ({ at: m.at, t: `Message sent by ${m.channel}${m.template_key ? ` (${m.template_key})` : ''}`, by: m.handled_by }))]
             .sort((a, b) => b.at.localeCompare(a.at)).map((e, i) => <div key={i} className="ev"><b>{e.t}</b><div className="small muted">{when(e.at)} · {who(e.by)}</div></div>)}</div>
         </div>

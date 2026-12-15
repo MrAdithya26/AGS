@@ -94,3 +94,11 @@ export async function loadDefaultTemplates() {
   const { error } = await sb.from('message_templates').upsert((defaults as any).templates, { onConflict: 'key,channel,lang', ignoreDuplicates: true });
   revalidatePath('/jobs'); go('/jobs?saved=1', error?.message);
 }
+
+/** A note on the timeline. Ticked "customer can see" → shown in My AGS; otherwise staff only. */
+export async function addNote(f: FormData) {
+  const { sb, staff } = await writer(); const id = String(f.get('id'));
+  const note = s(f, 'note'); if (!note) go(`/jobs/${id}`, 'Write the note first.');
+  const { error } = await sb.from('job_events').insert({ job_id: id, kind: 'note', note: note!.slice(0, 1000), public: f.get('public') === 'on', actor: staff!.id });
+  revalidatePath(`/jobs/${id}`); go(`/jobs/${id}?saved=1`, error?.message);
+}

@@ -18,7 +18,17 @@
 | accountant | read money, reports, all cash figures; no new requests |
 | viewer | read requests and customers |
 
-New sign-ups become **inactive viewers** and see nothing until the owner switches them on.
+**Who becomes staff (migration 0012):** only the very first login (the owner) and emails the owner adds on the Staff page. Everyone else who signs in becomes a **customer account** and sees only My AGS.
+
+## Customers (migration 0012)
+
+- Customers never read staff tables. Every portal screen calls a `portal_*` database function that first looks up the signed-in customer (`my_customer_id()`) and returns only their own data. These functions run with the database owner's rights on purpose, so each one is written to filter by the customer and is covered by tests (`tests/db/portal.test.ts`).
+- A login is linked to an existing counter record only when the verified email **and** the 10-digit mobile number both match. Otherwise a new customer record is made; staff can merge later.
+- Customers can't change their name or mobile once linked (staff do it), so a login can't take over someone else's record.
+- Internal staff notes and staff names never reach the customer; only notes ticked "customer can see".
+- Uploads go to `crm-files/portal/<customer id>/…`; storage rules let a customer add and open only that folder. Consent is required for each file; files are deleted 30 days after the request is finished.
+- **Public tracking** (`/t`) needs the request number **and** the last 4 digits of the mobile. It shows the status, steps and dates only: no money, no full name (`R***`). Wrong and unknown numbers get the same answer; 5 wrong tries lock that number for 15 minutes.
+- Anonymous visitors can run only `track_request()`. Every other `crm` function is closed to the public (`revoke … from public, anon`); **every new migration that adds a function must repeat that revoke**.
 
 ## Money rules (migration 0011)
 

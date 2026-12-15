@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
-// Refreshes the login session on every request, sends signed-out visitors to /login,
+// Refreshes the login session on every request, sends signed-out visitors to /login (staff) or /portal/login (customers),
 // and passes the path to the layouts (x-ags-path) so they can check the role may open the page.
 export async function middleware(req: NextRequest) {
   const headers = new Headers(req.headers);
@@ -19,9 +19,12 @@ export async function middleware(req: NextRequest) {
     },
   });
   const { data: { user } } = await sb.auth.getUser();
-  const open = req.nextUrl.pathname.startsWith('/login') || req.nextUrl.pathname.startsWith('/auth');
+  const path = req.nextUrl.pathname;
+  // Open without signing in: staff and customer sign-in, the sign-in callback and the public tracking page.
+  const open = ['/login', '/auth', '/t', '/portal/login'].some(p => path === p || path.startsWith(p + '/'));
   if (!user && !open) {
-    const url = req.nextUrl.clone(); url.pathname = '/login'; url.search = ''; return NextResponse.redirect(url);
+    const url = req.nextUrl.clone(); url.pathname = path.startsWith('/portal') ? '/portal/login' : '/login'; url.search = '';
+    return NextResponse.redirect(url);
   }
   return res;
 }

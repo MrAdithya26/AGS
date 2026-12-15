@@ -1,20 +1,31 @@
 import { currentStaff } from '@/lib/supabase/server';
-import { updateStaff } from './actions';
+import { updateStaff, inviteStaff, cancelInvite } from './actions';
 
 type Row = { id: string; name: string; email: string | null; role: string; active: boolean; created_at: string };
 
 export default async function StaffPage() {
   const { sb, staff } = await currentStaff();
-  const { data } = await sb.from('staff').select('id, name, email, role, active, created_at').order('created_at');
+  const [{ data }, { data: inv }] = await Promise.all([
+    sb.from('staff').select('id, name, email, role, active, created_at').order('created_at'),
+    sb.from('staff_invites').select('email, role, name, created_at').is('used_at', null).order('created_at', { ascending: false }),
+  ]);
   const rows = (data ?? []) as Row[]; const owner = staff?.role === 'owner';
+  const invites = (inv ?? []) as { email: string; role: string; name: string | null; created_at: string }[];
   return (<>
     <header className="top"><h1>Staff &amp; roles</h1></header>
     <div className="content">
-      <div className="card" style={{ marginBottom: 16 }}><h3>How to add a staff member</h3>
-        <ol className="small" style={{ margin: 0, paddingLeft: 18 }}>
-          <li>Supabase dashboard › Authentication › Users › <b>Add user</b> › enter their email and a password › tick <i>Auto confirm</i>.</li>
-          <li>They appear below as <b>off</b>. Choose their role and switch them on.</li>
-        </ol></div>
+      {owner && <div className="card" style={{ marginBottom: 16 }}><h3>Add a staff member</h3>
+        <form action={inviteStaff} className="row wrap" style={{ alignItems: 'flex-end' }}>
+          <label className="f">Email<input className="i" name="email" type="email" required placeholder="name@gmail.com" style={{ minWidth: 220 }} /></label>
+          <label className="f">Name<input className="i" name="name" placeholder="optional" /></label>
+          <label className="f">Role<select className="i" name="role" defaultValue="counter">{['manager', 'counter', 'agent', 'accountant', 'viewer'].map(x => <option key={x}>{x}</option>)}</select></label>
+          <button className="btn primary">Add</button>
+        </form>
+        <p className="small muted" style={{ marginBottom: 0 }}>They sign in with this email (Google or email code on the sign-in page, or a password you set for them in Supabase › Authentication › Users › Add user). Anyone who signs in without being added here becomes a <b>customer</b>, never staff.</p>
+        {invites.length > 0 && <><h3 style={{ marginTop: 14 }}>Waiting for first sign-in</h3>
+          <table className="t"><tbody>{invites.map(i => <tr key={i.email}><td>{i.email}</td><td>{i.name}</td><td>{i.role}</td>
+            <td className="right"><form action={cancelInvite}><input type="hidden" name="email" value={i.email} /><button className="btn sm">Cancel</button></form></td></tr>)}</tbody></table></>}
+      </div>}
       <div className="tableWrap"><table className="t"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th></th></tr></thead><tbody>
         {rows.map(r => (
           <tr key={r.id}>{owner ? (<>

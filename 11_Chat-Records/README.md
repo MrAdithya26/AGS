@@ -4,6 +4,7 @@ One file per Claude chat about AGS: date, link, what was asked, what was decided
 
 | Date | Chat | File | Main result |
 | --- | --- | --- | --- |
+| 16 Dec 2026 | AGS Business OS – phase P2 | [2026-12-16_business-os-p2.md](2026-12-16_business-os-p2.md) | 0.8.0: customer portal My AGS, public tracking, documents, family; migration 0012 waits for approval |
 | 10 Dec 2026 | AGS Business OS – phase P1 | [2026-12-10_business-os-p1.md](2026-12-10_business-os-p1.md) | 0.7.0 on branch platform/p1: money safety, AGS numbers, design system, Telugu/English, 44 tests; 15 Dec: migration 0011 applied to ags-staging |
 | 10 Dec 2026 | AGS Platform repository audit | [2026-12-10_platform-repository-audit.md](2026-12-10_platform-repository-audit.md) | Audit v1.0: CRM is a good base; security fixes and tests first |
 | 4 Nov 2026 | Three-place sync and versioning | [2026-11-04_three-place-sync-and-versioning.md](2026-11-04_three-place-sync-and-versioning.md) | Same folders on computer, GitHub, Drive; versions + changelog; code imported |

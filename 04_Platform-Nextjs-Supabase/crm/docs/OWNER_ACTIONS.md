@@ -8,7 +8,7 @@ The project `ags-staging` (Mumbai) is **paused**.
 1. Open https://supabase.com/dashboard and sign in.
 2. Click the project **ags-staging** → click **Restore project**. Wait about 5 minutes.
 
-## 2. Stop strangers from signing up (security, free)
+## 2. ✅ Stop strangers from signing up (security, free) – done 15 Dec 2026 (open again in step 9, after 0012)
 
 Today anyone who finds the login page could create an account.
 1. In Supabase: **Authentication → Sign In / Providers → Email**.
@@ -41,3 +41,62 @@ The pro CRM is on Netlify today; the plan says Hostinger (`app.agsservices.in`).
 ## 7. Copy to Google Drive
 
 Upload the changed files to Drive: `03 AGS – agservices.in/AGS Project (synced)` (same folder names as on your computer). Claude has already copied them to `D:\ABD Innovations\Adithya Group of Services`.
+
+---
+
+# Phase P2 (customer portal) – do these in order
+
+## 8. Approve migration 0012 (production database change)
+
+Migration `supabase/migrations/0012_customer_portal.sql` adds the customer portal, the public tracking page and customer documents. It also changes one rule: **people who sign in are customers, not staff**, unless you added their email on the Staff page. Your current staff are not affected.
+
+Make sure ags-staging is running (not paused), take a fresh backup (step 3), then reply **"Apply 0012"**.
+
+## 9. Open sign-ups again and tell Supabase the app's address (only after step 8)
+
+1. Supabase → **Authentication → Sign In / Providers → Email**: turn **Allow new users to sign up** ON. Click **Save**. (Safe now: new people become customers.)
+2. Supabase → **Authentication → URL Configuration**:
+   - **Site URL**: `https://app.agsservices.in` (use the address where the app really runs; for a first test on your computer: `http://localhost:3000`).
+   - **Redirect URLs** → **Add URL**, one at a time:
+     - `https://app.agsservices.in/auth/callback`
+     - `http://localhost:3000/auth/callback`
+3. Supabase → **Authentication → Emails → Magic Link**. Replace the message with this (it shows the 6-digit code):
+
+   Subject: `AGS sign-in code / AGS సైన్ ఇన్ కోడ్`
+
+   Body:
+   ```html
+   <p>Your AGS sign-in code is / మీ AGS సైన్ ఇన్ కోడ్:</p>
+   <h2 style="letter-spacing:4px">{{ .Token }}</h2>
+   <p>It works for 1 hour. If you did not ask for it, ignore this email.<br>ఇది 1 గంట పనిచేస్తుంది. మీరు అడగకపోతే ఈ ఇమెయిల్‌ను పట్టించుకోకండి.</p>
+   <p>Adithya Group of Services – an independent private service, not a government service.</p>
+   ```
+   Click **Save**.
+
+## 10. Sign-in methods for customers (free)
+
+**A. Email code needs an email sender (free).** Supabase's own sender only mails your team and only a few per hour.
+1. Make a free account at https://www.brevo.com (300 emails a day free). Add and confirm your sender email (for example `noreply@agsservices.in` or your Gmail).
+2. Brevo → **SMTP & API → SMTP**: note the **server** (`smtp-relay.brevo.com`), **port** (`587`), **login**, and create an **SMTP key**.
+3. Supabase → **Authentication → Emails → SMTP Settings** → turn on **Custom SMTP**, fill in: sender email, sender name `AGS`, host, port `587`, username = login, password = SMTP key. **Save**. (Type the key only into Supabase. Never put it in a chat, file or GitHub.)
+
+**B. Google sign-in (free).**
+1. Open https://console.cloud.google.com → create a project `AGS`.
+2. **APIs & Services → OAuth consent screen**: app name `AGS – Adithya Group of Services`, your support email, audience **External**, then **Publish app**.
+3. **APIs & Services → Credentials → Create credentials → OAuth client ID** → type **Web application**.
+   - **Authorized redirect URIs** → add: `https://qzkkvrrloyecpahembio.supabase.co/auth/v1/callback`
+   - Click **Create**. Copy the **Client ID** and **Client secret**.
+4. Supabase → **Authentication → Sign In / Providers → Google** → turn on, paste Client ID and Client secret → **Save**.
+
+## 11. Staff from now on
+
+Add new staff on the **Staff & roles** page (email + role) **before** they sign in. They can then sign in with Google, the email code, or a password you create for them in Supabase (**Authentication → Users → Add user**). Anyone not added there becomes a customer.
+
+## 12. Test My AGS once (5 minutes)
+
+1. On your phone open `/portal/login` of the app, sign in with a personal Gmail that is **not** a staff email.
+2. Fill in your profile (use a mobile number you used at the counter to see old requests).
+3. Ask for a test service, upload a photo, add a family member.
+4. On the staff side, open that request: add a note with **Customer can see this** ticked, move it one step.
+5. Back on the phone: the note and the new step show. Also try `/t/<request number>` with the last 4 digits of the mobile.
+Tell Claude what looked wrong (a screenshot helps).

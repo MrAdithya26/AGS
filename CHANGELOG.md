@@ -2,6 +2,15 @@
 
 Every AGS change, newest first. Each entry says: what changed, the version, and the chat it came from (see `11_Chat-Records/`).
 
+## 16 Dec 2026 – AGS Business OS 0.8.0, phase P2: customer portal "My AGS" (branch `platform/p1`, not deployed)
+
+- **Customer sign-in** at `/portal/login`: Google or a 6-digit email code, no passwords. Telugu first, English switch, disclaimer on every customer page.
+- **My AGS** (`/portal`): my requests with steps, updates, charges and receipts; ask for a service online (gets an AGS number, price from the service list, documents list); upload documents (own private folder, consent for each file, deleted 30 days after the request is finished); family members; profile with message consent; privacy requests (copy, correct, delete my data).
+- **Public tracking** `/t/<request number>`: request number + last 4 digits of the mobile; shows status and steps only; 5 wrong tries lock it for 15 minutes.
+- **Staff side:** new staff are added by email on the Staff page (logins nobody added become customers, not staff – audit S5 fixed); notes on a request can be internal or shown to the customer; customer uploads on the request page; dashboard shows unassigned online requests and a "delete files past their date" button.
+- **Database:** migration 0012 (`portal_*` functions, staff invitations, tracking, file rules); every `crm` function closed to the public and granted one by one. Not applied to Supabase yet.
+- **Quality:** 62 tests (18 new for the portal), typecheck, lint 0 errors, build. Sign-in and tracking pages checked in the browser (desktop + phone). Docs updated; new owner steps 8–12 in `docs/OWNER_ACTIONS.md`. Chat: `11_Chat-Records/2026-12-16_business-os-p2.md`.
+
 ## 15 Dec 2026 – Migration 0011 applied to Supabase ags-staging
 
 - Owner approved after restore and backup. Claude restored `ags-staging`, applied `0011_platform_p1_security_numbering`, and checked it on the real database: department codes (26 departments, 7 new ones off), financial-year codes (2627 / 2728), payments now insert-only for staff, counters read-only. A test booking + payment + refund inside a rolled-back transaction gave `AGS-TTD-151226-0001`, `AGS-RCP-2627-00001`, `AGS-RFD-2627-00001`, and the three blocks (edit paid, over-refund, change number) all worked. Nothing was left behind (2 bookings, 2 payments as before). App version stays 0.7.0. Chat: `11_Chat-Records/2026-12-10_business-os-p1.md`.

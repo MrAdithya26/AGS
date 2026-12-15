@@ -2,9 +2,12 @@ import { addUser, setStaff, one, as, type Db } from './harness';
 
 export type People = { owner: string; manager: string; counter: string; counter2: string; viewer: string; accountant: string; stranger: string };
 
-/** Owner (first login), a manager, two counter staff, a viewer, an accountant and a signed-up stranger (inactive). */
+/** Owner (first login), a manager, two counter staff, a viewer, an accountant (all invited by email first)
+ *  and a signed-up stranger, who becomes a customer account, not staff. */
 export async function people(db: Db): Promise<People> {
   const owner = await addUser(db, 'owner@test.local', 'Owner');
+  for (const e of ['manager', 'counter', 'counter2', 'viewer', 'accounts'])
+    await db.query(`insert into crm.staff_invites (email, role) values ($1, 'viewer')`, [`${e}@test.local`]);
   const manager = await addUser(db, 'manager@test.local', 'Manager');
   const counter = await addUser(db, 'counter@test.local', 'Counter');
   const counter2 = await addUser(db, 'counter2@test.local', 'Counter Two');

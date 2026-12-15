@@ -16,6 +16,7 @@ export const dynamic = 'force-dynamic';
 export default async function CrmLayout({ children }: { children: React.ReactNode }) {
   const [{ user, staff }, { lang, t }, h] = await Promise.all([currentStaff(), getT(), headers()]);
   if (!user) redirect('/login');
+  if (!staff) redirect('/portal');   // customer logins have no staff row: send them to My AGS
   const role = staff?.active && isRole(staff.role) ? staff.role : null;
   const path = h.get('x-ags-path') || '/';
 

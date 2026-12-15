@@ -17,11 +17,12 @@ describe('migrations', () => {
     expect(n).toBeGreaterThanOrEqual(19);
   });
 
-  it('make the first login the active owner and later logins inactive viewers', async () => {
+  it('make the first login the active owner and later logins customer accounts, not staff (S5)', async () => {
     const a = await addUser(db, 'owner@test.local');
     const b = await addUser(db, 'second@test.local');
     expect(await one(db, `select role::text, active from crm.staff where id = $1`, [a])).toEqual({ role: 'owner', active: true });
-    expect(await one(db, `select role::text, active from crm.staff where id = $1`, [b])).toEqual({ role: 'viewer', active: false });
+    expect(await one(db, `select count(*)::int n from crm.staff where id = $1`, [b])).toEqual({ n: 0 });
+    expect(await one(db, `select email from crm.customer_accounts where user_id = $1`, [b])).toEqual({ email: 'second@test.local' });
   });
 
   it('give anon no access to the crm schema', async () => {

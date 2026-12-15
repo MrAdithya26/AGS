@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { currentStaff } from '@/lib/supabase/server';
 import { inr } from '@/lib/format';
 import { period, PERIODS } from '@/lib/periods';
+import { deleteDueFiles } from './files-actions';
 
 const COLORS: Record<string, string> = { ttd: '#2a78d6', travel: '#eb6834', application: '#1baf7a', quick: '#eda100', home_service: '#6250d6' };
 const NAMES: Record<string, string> = { ttd: 'TTD', travel: 'Travel', application: 'Applications', quick: 'Counter & bills', home_service: 'Home services' };
@@ -12,6 +13,12 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const { sb, staff } = await currentStaff();
   const [{ data: cur }, { data: prev }] = await Promise.all([sb.rpc('dashboard', { p_from: r.from, p_to: r.to }), sb.rpc('dashboard', { p_from: r.prevFrom, p_to: r.prevTo })]);
   const D: any = cur || {}; const P: any = prev || {};
+  const admin = staff?.role === 'owner' || staff?.role === 'manager';
+  const [{ data: due }, { count: online }] = await Promise.all([
+    admin ? sb.rpc('files_due') : Promise.resolve({ data: [] as unknown[] }),
+    sb.from('job_view').select('id', { count: 'exact', head: true }).eq('contact_channel', 'portal').eq('outcome', 'open').is('assigned_to', null),
+  ]);
+  const dueN = (due ?? []).length;
   const net = (x: any) => (x.received || 0) - (x.refunded || 0);
   const months = [...new Set((D.monthly || []).map((m: any) => m.month))].sort() as string[];
   const kinds = [...new Set((D.monthly || []).map((m: any) => m.kind))] as string[];
@@ -29,6 +36,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <div className="seg" style={{ marginLeft: 'auto' }}>{PERIODS.map(([k, l]) => <Link key={k} href={`/?p=${k}`} className={p === k ? 'on' : ''}>{l}</Link>)}</div></header>
     <div className="content">
       <p className="muted" style={{ marginTop: 0 }}>{r.label} · {r.from} to {r.to} · compared with the same length before. Hello, {staff?.name}.</p>
+      {(online ?? 0) > 0 && <div className="banner">Online requests from My AGS not assigned yet: <b>{online}</b>. <Link href="/jobs?show=open">Open requests</Link></div>}
+      {dueN > 0 && <div className="banner">{dueN} customer {dueN === 1 ? 'file is' : 'files are'} past the 30-day delete date.
+        <form action={deleteDueFiles} style={{ display: 'inline', marginLeft: 8 }}><button className="btn sm">Delete now</button></form></div>}
       {(D.not_closed || []).length > 0 && <div className="banner">Cash not closed today: <b>{D.not_closed.join(', ')}</b>. <Link href="/accounts">Close in Accounts</Link></div>}
       <div className="kpis">
         <div className="kpi"><div className="lbl">Money received (net)</div><div className="val">{inr(net(D))}</div><div className="sub">{delta(net(D), net(P))} refunds {inr(D.refunded)}</div></div>

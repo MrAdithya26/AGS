@@ -1,6 +1,6 @@
 # AGS Services Master – pro CRM (staff back-office)
 
-> **Becoming AGS Business OS.** Version 0.7.0 (phase P1) is on branch `platform/p1`, not deployed. Start with [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md) and [`docs/OWNER_ACTIONS.md`](docs/OWNER_ACTIONS.md).
+> **Becoming AGS Business OS.** Version 0.8.0 (phases P1 + P2: staff foundation and the customer portal My AGS) is on branch `platform/p1`, not deployed. Start with [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md) and [`docs/OWNER_ACTIONS.md`](docs/OWNER_ACTIONS.md).
 
 Status: **Phase 1a – foundation built** (login, roles, layout, database, catalogue). Plan: `../../01_Plans-Docs/AGS-SERVICES-MASTER-CRM-PLAN_v1.0.md`.
 

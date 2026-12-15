@@ -16,7 +16,7 @@
 | Build | `pnpm build` |
 | Start | `pnpm start` (port from Hostinger's `PORT`) |
 | Root folder | `04_Platform-Nextjs-Supabase/crm/web` |
-| Environment | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (from Supabase → Project Settings → API). Never the service-role key. |
+| Environment | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (from Supabase → Project Settings → API), `NEXT_PUBLIC_SITE_URL=https://app.agsservices.in` (for Google sign-in). Never the service-role key. |
 | Health check | `https://app.agsservices.in/api/health` → `{"ok":true}` |
 
 Hostinger limits that the app already respects: 120 s per request (import stops at 80 s), no WebSockets (no realtime features used), fonts served from the app itself.

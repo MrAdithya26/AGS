@@ -19,6 +19,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
     sb.from('messages').select('id', { count: 'exact', head: true }).eq('customer_id', id),
     sb.from('calls').select('id', { count: 'exact', head: true }).eq('customer_id', id),
   ]);
+  const { data: acct } = await sb.from('customer_accounts').select('email, linked_at').eq('customer_id', id).maybeSingle();
   const paths = (files.data ?? []).map(f => f.storage_path);
   const signed = paths.length ? (await sb.storage.from('crm-files').createSignedUrls(paths, 300)).data ?? [] : [];
   const link = (p: string) => signed.find(s => s.path === p)?.signedUrl ?? undefined;
@@ -27,6 +28,7 @@ export default async function CustomerPage({ params, searchParams }: { params: P
   const kv = (l: string, v: React.ReactNode) => <div><small>{l}</small><span>{v || <span className="muted">—</span>}</span></div>;
   return (<>
     <header className="top"><h1>{c.name}</h1><span className="badge">{c.code}</span>
+      {acct && <span className="badge ok" title={`My AGS login: ${acct.email}`}>My AGS: {acct.email}</span>}
       <div className="row" style={{ marginLeft: 'auto' }}>
         {wa && <a className="btn" href={wa} target="_blank" rel="noreferrer">WhatsApp</a>}
         {c.mobile && <a className="btn" href={`tel:+91${c.mobile}`}>Call</a>}
