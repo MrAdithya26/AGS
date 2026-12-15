@@ -20,7 +20,12 @@ The "AGS Business OS – Complete Master Build Directive": turn the pro CRM into
 - 44 automatic tests pass; typecheck 0 errors; lint 0 errors; production build passes. Login screen checked in the browser in English and Telugu.
 - Docs in `04_Platform-Nextjs-Supabase/crm/docs/`.
 
+## 15 Dec 2026 – migration 0011 applied
+
+- Owner approved ("Yes, restore it", then "Backup done, apply"). Claude restored `ags-staging`, applied migration 0011 and checked it on the real database; a rolled-back test gave `AGS-TTD-151226-0001`, `AGS-RCP-2627-00001`, `AGS-RFD-2627-00001`, and the money blocks worked. No data changed.
+- Supabase security check: leaked-password protection is off (owner action 5b).
+
 ## Still open
 
-- Owner: restore Supabase, close sign-ups, back up, approve migration 0011, legal check on full Aadhaar numbers, Hostinger decision, Drive upload (`docs/OWNER_ACTIONS.md`).
+- Owner: Voter ID / Govt schemes codes, leaked-password protection, legal check on full Aadhaar numbers, Hostinger decision, Drive upload (`docs/OWNER_ACTIONS.md`).
 - Phases P2–P9 (`docs/IMPLEMENTATION_STATUS.md`); known limits in `docs/KNOWN_ISSUES.md`.

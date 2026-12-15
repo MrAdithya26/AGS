@@ -2,6 +2,10 @@
 
 Every AGS change, newest first. Each entry says: what changed, the version, and the chat it came from (see `11_Chat-Records/`).
 
+## 15 Dec 2026 – Migration 0011 applied to Supabase ags-staging
+
+- Owner approved after restore and backup. Claude restored `ags-staging`, applied `0011_platform_p1_security_numbering`, and checked it on the real database: department codes (26 departments, 7 new ones off), financial-year codes (2627 / 2728), payments now insert-only for staff, counters read-only. A test booking + payment + refund inside a rolled-back transaction gave `AGS-TTD-151226-0001`, `AGS-RCP-2627-00001`, `AGS-RFD-2627-00001`, and the three blocks (edit paid, over-refund, change number) all worked. Nothing was left behind (2 bookings, 2 payments as before). App version stays 0.7.0. Chat: `11_Chat-Records/2026-12-10_business-os-p1.md`.
+
 ## 10 Dec 2026 – AGS Business OS 0.7.0, phase P1 (branch `platform/p1`, not deployed)
 
 - **Safety (migration 0011, tested, not applied to Supabase yet):** paid/refunded amounts change only through payments; payments can't be edited or deleted; refunds limited to money held; double-submit key; staff can't backdate; service charge/discount locked after payment except owner/manager (govt fee stays editable and logged); cash figures own-only for counter staff.

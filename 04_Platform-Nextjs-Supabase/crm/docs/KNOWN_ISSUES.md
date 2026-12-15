@@ -2,7 +2,7 @@
 
 | # | Issue | Effect | Plan |
 | --- | --- | --- | --- |
-| K1 | Migration 0011 is tested only on PGlite (Postgres 19 in memory); Supabase runs Postgres 15/17. | Small chance of a difference on the real server. | Apply on the restored staging project first and run the checks there (OWNER_ACTIONS 4). |
+| K1 | ~~Migration 0011 tested only on PGlite.~~ Closed 15 Dec 2026: applied to `ags-staging` (Postgres 17) and checked there. | – | – |
 | K2 | True parallel numbering (two counters at the same second) cannot be tested in a single-connection test database. | Numbers use a row lock + a "skip taken" loop, so duplicates are refused, but this is not load-tested. | Load test on staging in P9. |
 | K3 | Payment forms do not send an idempotency key yet. | A double click could still record a payment twice (the database is ready to refuse it). | Add the key to forms in P4 (billing). |
 | K4 | Customers list still loads up to its old limit instead of paging. | Slow once there are thousands of customers. | P2. |

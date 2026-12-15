@@ -1,6 +1,6 @@
 # AGS Business OS – implementation status
 
-Updated 10 Dec 2026 · branch `platform/p1` · app version **0.7.0** (not released, not deployed).
+Updated 15 Dec 2026 · branch `platform/p1` · app version **0.7.0** (not released, not deployed). Migration 0011 is applied to Supabase `ags-staging` (15 Dec 2026).
 
 Legend: ✅ done and tested · 🟡 built, needs live test · ⬜ not started
 
