@@ -1,6 +1,6 @@
 # AGS Business OS – implementation status
 
-Updated 16 Dec 2026 · branch `platform/p1` · app version **0.8.0** (not released, not deployed). Migration 0011 is applied to Supabase `ags-staging` (15 Dec 2026); migration 0012 (P2) is not applied yet.
+Updated 16 Dec 2026 · branch `platform/p1` · app version **0.8.0** (not released, not deployed). Migrations 0011 (15 Dec) and 0012 (16 Dec 2026) are applied to Supabase `ags-staging` and checked there.
 
 Legend: ✅ done and tested · 🟡 built, needs live test · ⬜ not started
 
@@ -62,4 +62,4 @@ Legend: ✅ done and tested · 🟡 built, needs live test · ⬜ not started
 
 Phase numbers now follow the master plan (`01_Plans-Docs/AGS-PLATFORM-MASTER-PLAN_v1.0.md`); the earlier draft of this table had them in a different order.
 
-Nothing from P2 is applied to Supabase or deployed. See `OWNER_ACTIONS.md`.
+P2's database part (0012) is on `ags-staging`; the app itself is not deployed. Customer sign-in needs OWNER_ACTIONS 9–10 first.

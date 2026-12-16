@@ -2,6 +2,13 @@
 
 Every AGS change, newest first. Each entry says: what changed, the version, and the chat it came from (see `11_Chat-Records/`).
 
+## 16 Dec 2026 – Migration 0012 applied to Supabase ags-staging
+
+- Owner took a backup and approved. Migration `crm_0012_customer_portal` applied to `ags-staging`.
+- Checked there: 3 new tables, row security on every `crm` table, anonymous visitors can run only `track_request`, data unchanged (2 requests, 2 payments).
+- A full customer test ran inside a transaction that was undone: new login → customer (not staff); profile; online request `AGS-TTD-161226-0001`; customer sees only their own request and no staff tables; customer note shown; tracking with right / wrong digits; anonymous blocked from the portal; owner not treated as a customer. Nothing was left behind.
+- Next for the owner: open sign-ups again, app address, email template, Brevo, Google sign-in (`docs/OWNER_ACTIONS.md` 9–10).
+
 ## 16 Dec 2026 – AGS Business OS 0.8.0, phase P2: customer portal "My AGS" (branch `platform/p1`, not deployed)
 
 - **Customer sign-in** at `/portal/login`: Google or a 6-digit email code, no passwords. Telugu first, English switch, disclaimer on every customer page.

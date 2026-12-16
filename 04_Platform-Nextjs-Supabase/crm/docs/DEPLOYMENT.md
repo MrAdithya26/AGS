@@ -5,7 +5,7 @@
 ## Today
 
 - `main` builds on Netlify (root `netlify.toml`).
-- Supabase project `ags-staging` (Mumbai) is running again (restored 15 Dec 2026) and has migrations 0001–0011. Free projects pause after about a week without use.
+- Supabase project `ags-staging` (Mumbai) is running again (restored 15 Dec 2026) and has migrations 0001–0012 (0012 applied 16 Dec 2026). The same project also holds tables of an older test app in the `public` schema (profiles, requests, …) and its own sign-up trigger; they don't touch `crm` and are left alone. Free projects pause after about a week without use.
 
 ## Target: Hostinger Node.js app at app.agsservices.in (P9)
 

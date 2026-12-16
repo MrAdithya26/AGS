@@ -23,8 +23,12 @@ Chat: Claude Code desktop session in `C:\Projects\AGS` (same session as P1 and t
 - 145 new Telugu + English labels.
 - 62 tests pass (18 new); typecheck and build pass; lint 0 errors. Sign-in and tracking pages checked in the browser on desktop and phone.
 
+## Migration 0012 applied (16 Dec 2026)
+
+Owner: "Backup done, apply 0012". The first approval box in Supabase timed out (nothing applied); sent again and applied as `crm_0012_customer_portal`. Before applying, the project was checked: running, on 0011, 1 login, 2 requests. An older test app's trigger and file rules were found on the same project; they only touch their own tables. After applying: structure checked, then a full customer test inside a transaction that was undone (all checks passed, nothing left behind). Supabase security report: nothing new to fix.
+
 ## Still open
 
-- Owner: approve migration 0012 ("Apply 0012"), then open sign-ups, set the app address, email template, Brevo email sender and Google sign-in (`docs/OWNER_ACTIONS.md` steps 8–12); leaked-password protection (5b); Voter ID / Govt schemes codes; Aadhaar legal check; Hostinger decision; Drive upload.
+- Owner: open sign-ups, set the app address, email template, Brevo email sender and Google sign-in (`docs/OWNER_ACTIONS.md` steps 8–12); leaked-password protection (5b); Voter ID / Govt schemes codes; Aadhaar legal check; Hostinger decision; Drive upload.
 - Live click-through of the signed-in customer screens (KNOWN_ISSUES K11).
 - Next phase P3: billing (quotes, invoices, UPI QR, receipts PDF).

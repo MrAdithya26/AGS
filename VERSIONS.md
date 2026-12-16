@@ -13,7 +13,7 @@ Updated: 16 Dec 2026. Older versions are in `99_Archive/`, in `releases/` (zips)
 | AGS Services Master – Sheet edition | `12_Services-Master-Sheet/` (zip in `releases/`) | **4.0.0** | 24 Nov 2026 | Released (zip in `releases/`); not installed yet |
 | AGS TTD Assistant (Chrome extension) | `13_TTD-Assistant-Extension/` (zip in `releases/`) | **2.0.0** | 21 Nov 2026 | Links to the pro CRM (and still to the Sheet edition) |
 | AGS Services Master – pro CRM | `04_Platform-Nextjs-Supabase/crm/` | **0.6.1** | 18 Nov 2026 | Live on Netlify (branch `main`); owner testing |
-| AGS Business OS (pro CRM, next version) | `04_Platform-Nextjs-Supabase/crm/` on branch `platform/p1` | **0.8.0** (P2) | 16 Dec 2026 | Tested, not deployed. Migration 0011 applied to ags-staging (15 Dec); 0012 (customer portal) waits for owner approval. Becomes 1.0.0 after P1–P9 and the live test at app.agsservices.in |
+| AGS Business OS (pro CRM, next version) | `04_Platform-Nextjs-Supabase/crm/` on branch `platform/p1` | **0.8.0** (P2) | 16 Dec 2026 | Tested, not deployed. Migrations 0011 (15 Dec) and 0012 (16 Dec, customer portal) applied to Supabase ags-staging. Becomes 1.0.0 after P1–P9 and the live test at app.agsservices.in |
 | Next.js + Supabase platform | `04_Platform-Nextjs-Supabase/` | **0.x (in development)** | Sep–Oct 2026 | NO-GO (Phase 2). Code still only in Drive |
 
 ## Documents

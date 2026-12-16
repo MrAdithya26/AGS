@@ -15,7 +15,7 @@ Migrations in `supabase/migrations/` run in number order. Never edit an applied 
 | 0009 job_number_skip_taken | numbering skips numbers already used |
 | 0010 ttd_assistant | `ttd_devotees()` for the TTD Assistant (logged, working staff only) |
 | 0011 platform_p1_security_numbering | see below (applied to `ags-staging` on 15 Dec 2026) |
-| 0012 customer_portal | see below (**not applied yet**) |
+| 0012 customer_portal | see below (applied to `ags-staging` on 16 Dec 2026) |
 
 ## 0011 in short
 

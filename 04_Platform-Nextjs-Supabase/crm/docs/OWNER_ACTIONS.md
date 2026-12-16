@@ -46,13 +46,13 @@ Upload the changed files to Drive: `03 AGS – agservices.in/AGS Project (synced
 
 # Phase P2 (customer portal) – do these in order
 
-## 8. Approve migration 0012 (production database change)
+## 8. ✅ Approve migration 0012 – applied to ags-staging 16 Dec 2026
 
 Migration `supabase/migrations/0012_customer_portal.sql` adds the customer portal, the public tracking page and customer documents. It also changes one rule: **people who sign in are customers, not staff**, unless you added their email on the Staff page. Your current staff are not affected.
 
 Make sure ags-staging is running (not paused), take a fresh backup (step 3), then reply **"Apply 0012"**.
 
-## 9. Open sign-ups again and tell Supabase the app's address (only after step 8)
+## 9. Open sign-ups again and tell Supabase the app's address (step 8 is done, so you can do this now)
 
 1. Supabase → **Authentication → Sign In / Providers → Email**: turn **Allow new users to sign up** ON. Click **Save**. (Safe now: new people become customers.)
 2. Supabase → **Authentication → URL Configuration**:
